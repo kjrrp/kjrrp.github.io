@@ -1,44 +1,42 @@
 <!DOCTYPE html>
-
-<html lang="en-us">
+<html lang="en">
 
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>New York in 6 hours · Kévin Phemius</title>
-    <meta charset="utf-8" />
     <meta name="description" content="This is the personal website of Kévin Phemius.">
     <meta property="og:title" content="New York in 6 hours · Kévin Phemius">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="article">
     <meta property="og:url" content="https://kjrrp.github.io/blag/new_york.html">
     <meta property="og:image" content="https://kjrrp.github.io/img/website/apple-touch-icon-114x114.png">
     <meta property="og:description" content="This is the personal website of Kévin Phemius.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@kjrrp">
+    <meta name="theme-color" content="#2b2b2b">
     <link rel="icon" href="/img/website/favicon.png">
     <link rel="apple-touch-icon" sizes="57x57" href="/img/website/apple-touch-icon.png">
     <link rel="apple-touch-icon" sizes="72x72" href="/img/website/apple-touch-icon-72x72.png">
     <link rel="apple-touch-icon" sizes="114x114" href="/img/website/apple-touch-icon-114x114.png">
-    <link rel="stylesheet" type="text/css" href="/stylesheets/cantata-one.css">
-    <link rel="stylesheet" type="text/css" media="screen" href="/stylesheets/style.css">
-    <link rel="stylesheet" type="text/css" href="/stylesheets/lightbox.css">
-    <!-- Definitely use these for development -->
-    <script src="/js/jquery-3.7.1.slim.min.js"></script>
-	<script src="/js/language.js"></script>
-    <!-- html5ightbox -->
-    <script src="/js/html5lightbox.js"></script>
+    <link rel="preload" href="/font/CantataOne.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/stylesheets/cantata-one.css">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <script src="/js/header-footer.js" defer></script>
 </head>
 
-<body class='no-js' itemscope itemtype="https://schema.org/CreativeWork" style="background-color:#2B2B2B;">
-    <meta itemprop="name" content="kjrrp's website" />
-	<meta itemprop="description" content="This is the personal site of Kévin Phemius." />
-	<div class="" style="background-color:#2B2B2B;margin-bottom:-100px;">
-		<h1 class="center" style="padding-top:50px;padding-bottom:130px;"><a itemprop="url" href="../index.html"
-				style="color:#eee !important; text-decoration: none">K.</a></h1>
-	</div>
-	<div class="" style="background-color:#ddd;padding-left:10%;padding-right:10%">
-		<div class="row-fluid">
-			<div class="span8 offset5 pad-top">
-				<br>
-				<h2 id="title">New York in 6 hours</h2>
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="masthead">
+        <a class="brand" href="/">K.</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="/blag/index.html">Blog</a>
+            <a href="/#publications">Publications</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    <main id="content" class="page">
+        <article>
+            <h2 id="title">New York in 6 hours</h2>
 				<a title="Version française" href="./new_york_fr.html"
 					style="background-color:#ddd !important; text-decoration: none"><img class="soc"
 						src="../img/website/fr.png" /><img class="soc-m" src="../img/website/fr.png" /></a><br>
@@ -160,15 +158,12 @@
 				<p>
 					<xsmall>August 2, 2017</xsmall>
 				</p>
-			</div>
-		</div>
-		<div class="center"><small><a href="./index.html"> ¤ Index ¤ </a></small></div>
-	</div>
-	<br><br>
-	<!-- Social icons -->
-	<div id="footer-placeholder"></div>
-	<script src="/js/header-footer.js"></script>
-	<script src="../js/jslightbox.js"></script>
+        </article>
+        <p class="back-link"><a href="./index.html">&curren; Index &curren;</a></p>
+    </main>
+    <footer class="site-footer" id="contact">
+        <div id="footer-placeholder"></div>
+    </footer>
 </body>
 
 </html>

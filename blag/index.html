@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-
-<html lang="en-us">
+<html lang="en">
 
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Blog · Kévin Phemius</title>
-    <meta charset="utf-8" />
     <meta name="description" content="This is the personal website of Kévin Phemius.">
     <meta property="og:title" content="Blog · Kévin Phemius">
     <meta property="og:type" content="website">
@@ -13,46 +13,46 @@
     <meta property="og:description" content="This is the personal website of Kévin Phemius.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@kjrrp">
+    <meta name="theme-color" content="#2b2b2b">
     <link rel="icon" href="/img/website/favicon.png">
     <link rel="apple-touch-icon" sizes="57x57" href="/img/website/apple-touch-icon.png">
     <link rel="apple-touch-icon" sizes="72x72" href="/img/website/apple-touch-icon-72x72.png">
     <link rel="apple-touch-icon" sizes="114x114" href="/img/website/apple-touch-icon-114x114.png">
-    <link rel="stylesheet" type="text/css" href="/stylesheets/cantata-one.css">
-    <link rel="stylesheet" type="text/css" media="screen" href="/stylesheets/style.css">
-    <!-- Definitely use these for development -->
-    <script src="/js/jquery-3.7.1.slim.min.js"></script>
+    <link rel="preload" href="/font/CantataOne.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/stylesheets/cantata-one.css">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <script src="/js/header-footer.js" defer></script>
 </head>
 
-<body class='no-js' itemscope itemtype="https://schema.org/CreativeWork" style="background-color:#2B2B2B;">
-    <meta itemprop="name" content="kjrrp's website" />
-	<meta itemprop="description" content="This is the personal site of Kévin Phemius." />
-	<div class="" style="background-color:#2B2B2B;margin-bottom:-100px;">
-		<h1 class="center" style="padding-top:50px;padding-bottom:130px;"><a itemprop="url" href="../index.html"
-				style="color:#eee !important; text-decoration: none">K.</a></h1>
-	</div>
-	<div class="" style="background-color:#ddd;padding-left:10%;padding-right:10%">
-		<div class="row-fluid">
-			<div class="span8 offset5 pad-top">
-				<br>
-				<h2 id="title">Index</h2>
-				<p style="padding-left:10%;padding-right:10%">
-					<a href="./face_off.html">Face(book) Off</a><br>
-					<a href="./aurora_borealis.html">Aurora Borealis</a><br>
-					<a href="./boat.html">Oh captain my captain</a><br>
-					<a href="./travel_art.html">Travel Art</a><br>
-					<a href="./balkans_pt1.html">Balkans, pt.1</a><br>
-					<a href="./kubit.html">Say hello to my little friend</a><br>
-					<a href="./new_york.html">New York in 6 hours</a><br>
-					<a href="./europe.html">Europe</a><br>
-				</p>
-			</div>
-		</div>
-		<div class="center">¤</div>
-	</div>
-	<br><br>
-	<!-- Social icons -->
-    <div id="footer-placeholder"></div>
-    <script src="/js/header-footer.js"></script>
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="masthead">
+        <a class="brand" href="/">K.</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="/blag/index.html" aria-current="page">Blog</a>
+            <a href="/#publications">Publications</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    <main id="content" class="page">
+        <article>
+            <h2>Index</h2>
+            <ul class="post-list">
+                <li><a href="./europe.html">Europe</a><time datetime="2024-01-14">Jan 2024</time></li>
+                <li><a href="./face_off.html">Face(book) Off</a><time datetime="2019-12-15">Dec 2019</time></li>
+                <li><a href="./boat.html">O Captain! My Captain!</a><time datetime="2019-12-12">Dec 2019</time></li>
+                <li><a href="./aurora_borealis.html">Aurora Borealis</a><time datetime="2019-02-06">Feb 2019</time></li>
+                <li><a href="./balkans_pt1.html">Balkans, part one</a><time datetime="2018-05-27">May 2018</time></li>
+                <li><a href="./travel_art.html">Travel Art</a><time datetime="2017-08-17">Aug 2017</time></li>
+                <li><a href="./new_york.html">New York in 6 hours</a><time datetime="2017-08-02">Aug 2017</time></li>
+                <li><a href="./kubit.html">Say hello to my little friend</a><time datetime="2015-01-24">Jan 2015</time></li>
+            </ul>
+        </article>
+        <p class="back-link">&curren;</p>
+    </main>
+    <footer class="site-footer" id="contact">
+        <div id="footer-placeholder"></div>
+    </footer>
 </body>
 
 </html>

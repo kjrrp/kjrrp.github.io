@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-
-<html lang="en-us">
+<html lang="en">
 
 <head>
-    <title>Kévin Phemius</title>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kévin Phemius</title>
     <meta name="description" content="This is the personal website of Kévin Phemius.">
     <meta property="og:title" content="Kévin Phemius">
     <meta property="og:type" content="website">
@@ -13,72 +13,83 @@
     <meta property="og:description" content="This is the personal website of Kévin Phemius.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@kjrrp">
+    <meta name="theme-color" content="#2b2b2b">
     <link rel="icon" href="/img/website/favicon.png">
     <link rel="apple-touch-icon" sizes="57x57" href="/img/website/apple-touch-icon.png">
     <link rel="apple-touch-icon" sizes="72x72" href="/img/website/apple-touch-icon-72x72.png">
     <link rel="apple-touch-icon" sizes="114x114" href="/img/website/apple-touch-icon-114x114.png">
+    <link rel="preload" href="/font/CantataOne.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/stylesheets/cantata-one.css">
-    <link rel="stylesheet" href="/stylesheets/style.css" media="screen">
-    <script src="/js/jquery-3.7.1.slim.min.js"></script>
-	<script src="/js/language.js"></script>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <script src="/js/header-footer.js" defer></script>
+    <script src="/js/papers_patents.js" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kévin Phemius",
+        "url": "https://kjrrp.github.io/",
+        "jobTitle": "Software Architect",
+        "worksFor": { "@type": "Organization", "name": "Thales SIX GTS France" },
+        "sameAs": [
+            "https://github.com/kjrrp",
+            "https://www.linkedin.com/pub/k%C3%A9vin-phemius/41/7a9/41a/en",
+            "https://scholar.google.fr/citations?user=1dnZi4QAAAAJ"
+        ]
+    }
+    </script>
 </head>
 
-<body class='no-js' itemscope itemtype="https://schema.org/CreativeWork" style="background-color:#2B2B2B;">
-    <meta itemprop="name" content="kjrrp's website">
-    <meta itemprop="description" content="This is the personal website of Kévin Phemius.">
-    <header style="background-color:#2B2B2B; margin-bottom:-100px; padding: 50px 0 130px;">
-        <h1 class="center"><a itemprop="url" href="index.html" style="color:#eee; text-decoration:none;">K.</a></h1>
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="masthead">
+        <a class="brand" href="/" aria-current="page">K.</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="/blag/index.html">Blog</a>
+            <a href="#publications">Publications</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </header>
-    <main style="background-color:#ddd; padding: 0 10%;">
-        <div class="row-fluid">
-            <div class="span8 offset5 pad-top">
-                <p>
-                    <br>
-                    <br>
-                    This is the personal website of Kévin Phemius.<br>
-                    <br>
-                    I am currently working as a <i>Software Architect</i> at <a target="_blank" title="Link to Thales."
-                        href="https://www.thalesgroup.com">Thales SIX GTS France</a>, on areas
-                    such as Software Defined
-                    Networking (SDN), Network Functions Virtualization (NFV), 5G and Resilient
-                    Networks.
-                    You will find here my publications and what may or may not look like a blog.<br>
-                    <br>
-                    Don't hesitate to contact me using the social icons below.
-                    <br>
-                    <br>
-                </p>
-                <h2 id="title-blog">Blog</h2>
-                <div style="padding-bottom:20px;"></div>
-                <a href="blag/face_off.html">Face(book) Off</a><br>
-                <a href="blag/aurora_borealis.html">Aurora Borealis</a><br>
-                <a href="blag/boat.html">Oh captain my captain</a><br>
-                <a href="blag/travel_art.html">Travel Art</a><br>
-                <a href="blag/new_york.html">New York in 6 hours</a><br>
-                <a href="blag/europe.html">Europe</a><br>
-                <div style="padding-bottom:30px;"></div>
-                <a href="blag/index.html">Index...</a>
-                <br>
-                <br>
-                <h2 id="title-publis">Publications</h2>
-                <div style="padding-bottom:20px;"></div>
-                <div id="publication-list"></div>
-                <a target="_blank" title="Link to Google Scholar."
-                    href="https://scholar.google.fr/citations?user=1dnZi4QAAAAJ&hl=en">Google Scholar</a>
-                <h2 id="title-patents">Patents</h2>
-                <div style="padding-bottom:20px;"></div>
-                <div id="patent-list"></div>
-                <h2 id="title-contact">Contact</h2>
-                <div style="padding-bottom:10px;"></div>
-                <p class="underline">See social icons below.</p>
-            </div>
-        </div>
+    <main id="content" class="page">
+        <section class="intro">
+            <p>This is the personal website of Kévin Phemius.</p>
+            <p>
+                I am currently working as a <i>Software Architect</i> at
+                <a target="_blank" rel="noopener" title="Link to Thales." href="https://www.thalesgroup.com">Thales SIX GTS France</a>,
+                on areas such as Software Defined Networking (SDN), Network Functions Virtualization (NFV),
+                5G and Resilient Networks. You will find here my publications and what may or may not look like a blog.
+            </p>
+            <p>Don't hesitate to contact me using the social icons below.</p>
+        </section>
+
+        <section id="blog">
+            <h2 class="section-title">Blog <a href="/blag/index.html">All posts &rarr;</a></h2>
+            <ul class="post-list">
+                <li><a href="blag/europe.html">Europe</a><time datetime="2024-01-14">Jan 2024</time></li>
+                <li><a href="blag/face_off.html">Face(book) Off</a><time datetime="2019-12-15">Dec 2019</time></li>
+                <li><a href="blag/boat.html">O Captain! My Captain!</a><time datetime="2019-12-12">Dec 2019</time></li>
+                <li><a href="blag/aurora_borealis.html">Aurora Borealis</a><time datetime="2019-02-06">Feb 2019</time></li>
+                <li><a href="blag/travel_art.html">Travel Art</a><time datetime="2017-08-17">Aug 2017</time></li>
+                <li><a href="blag/new_york.html">New York in 6 hours</a><time datetime="2017-08-02">Aug 2017</time></li>
+            </ul>
+        </section>
+
+        <section id="publications">
+            <h2 class="section-title">Publications
+                <a target="_blank" rel="noopener" title="Link to Google Scholar."
+                    href="https://scholar.google.fr/citations?user=1dnZi4QAAAAJ&amp;hl=en">Google Scholar &rarr;</a>
+            </h2>
+            <ul class="pub-list" id="publication-list"></ul>
+        </section>
+
+        <section id="patents">
+            <h2>Patents</h2>
+            <ul class="pub-list" id="patent-list"></ul>
+        </section>
     </main>
-    <br>
-    <!-- Social icons -->
-    <div id="footer-placeholder"></div>
-    <script src="/js/header-footer.js"></script>
-    <script src="/js/papers_patents.js"></script>
+    <footer class="site-footer" id="contact">
+        <div id="footer-placeholder"></div>
+    </footer>
 </body>
 
 </html>
