@@ -1,0 +1,65 @@
+[
+    {
+        "authors": "M. Bouet, V. Conan, H. Khalife, K. Phemius, J. Seddar",
+        "title": "Bringing SDN to the Edge of Tactical Networks",
+        "conference": "Proceedings of IEEE MILCOM 2016",
+        "location": "Baltimore, USA, Nov. 2016",
+        "link": "http://arxiv.org/pdf/1606.00994"
+    },
+    {
+        "authors": "P. Aranda Gutierrez, E. Rojas A Schwabe, C. Stritzke, A. Leckey, G. Petralia, A. Marsico, K. Phemius, S. Tamurejo",
+        "title": "NetIDE: All-in-one framework for next generation, composed SDN applications",
+        "conference": "Proceedings of IEEE Network Softwarization (NetSoft)",
+        "location": "Seoul, South Korea, Jun. 2016",
+        "link": "http://ieeexplore.ieee.org/xpl/login.jsp?tp=&arnumber=7116170"
+    },
+    {
+        "authors": "R. Doriguzzi-Corin, E. Salvadori, P. Aranda Gutierrez, C. Stritzke, A. Leckey, K. Phemius, E. Rojas, C. Guerrero",
+        "title": "NetIDE: Removing vendor lock-in in SDN",
+        "conference": "Proceedings of IEEE Network Softwarization (NetSoft)",
+        "location": "London, UK, Apr. 2015",
+        "link": "http://ieeexplore.ieee.org/xpl/login.jsp?tp=&arnumber=7116170"
+    },
+    {
+        "authors": "M. Obadia, M. Bouet, L. Iannone, J. Leguay and K. Phemius",
+        "title": "Failover Mechanisms for Distributed SDN Controllers",
+        "conference": "Proceedings of IEEE SCNS 2014",
+        "location": "Paris, France, Dec. 2014",
+        "link": "http://jeremie.leguay.free.fr/files/failover-obadia.pdf"
+    },
+    {
+        "authors": "K. Phemius, M. Bouet and J. Leguay",
+        "title": "Distributed SDN for Mission-critical Networks",
+        "conference": "Proceedings of IEEE MILCOM 2014",
+        "location": "Baltimore, USA, Oct. 2014",
+        "link": "http://jeremie.leguay.free.fr/files/DISCO_milcom2014.pdf"
+    },
+    {
+        "authors": "K. Phemius, M. Bouet and J. Leguay",
+        "title": "DISCO: Distributed Multi-domain SDN Controllers",
+        "conference": "Proceedings of IEEE NOMS 2014",
+        "location": "Krakow, Poland, May 2014",
+        "link": "http://arxiv.org/abs/1308.6138"
+    },
+    {
+        "authors": "K. Phemius and M. Bouet",
+        "title": "Monitoring latency with OpenFlow",
+        "conference": "Proceedings of IEEE CNSM 2013",
+        "location": "Zurich, Switzerland, October 2013",
+        "link": "http://dl.ifip.org/db/conf/cnsm/cnsm2013/PhemiusB13.pdf"
+    },
+    {
+        "authors": "K. Phemius and M. Bouet",
+        "title": "OpenFlow: Why Latency Does Matter",
+        "conference": "Proceedings of IFIP/IEEE International Symposium on Integrated Network Management (IM 2013)",
+        "location": "Ghent, Belgium, May 2013",
+        "link": "http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=6573052"
+    },
+    {
+        "authors": "K. Phemius and M. Bouet",
+        "title": "Implementing OpenFlow-based Resilient Network Services",
+        "conference": "Proceedings of IEEE CloudNet 2012",
+        "location": "Paris, France, November 2012",
+        "link": "http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=6483685"
+    }
+]

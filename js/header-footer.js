@@ -1,17 +1,10 @@
-document.addEventListener("DOMContentLoaded", function() {
-    fetch('/header.html')
-        .then(response => response.text())
-        .then(data => {
-            document.getElementById('header-placeholder').innerHTML = data;
-        })
-        .catch(error => console.error('Error loading header:', error));
-});
-
-document.addEventListener("DOMContentLoaded", function() {
-    fetch('/footer.html')
-        .then(response => response.text())
-        .then(data => {
-            document.getElementById('footer-placeholder').innerHTML = data;
-        })
-        .catch(error => console.error('Error loading footer:', error));
+// Meta tags now live in each page's <head>, so only the footer is loaded here.
+document.addEventListener("DOMContentLoaded", async function() {
+  try {
+    const footerResponse = await fetch('/footer.html');
+    const footerHtml = await footerResponse.text();
+    document.getElementById('footer-placeholder').innerHTML = footerHtml;
+  } catch (error) {
+    console.error('Error loading footer:', error);
+  }
 });
