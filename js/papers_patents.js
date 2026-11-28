@@ -13,7 +13,7 @@ fetch('/data/publications.json')
       publicationList.appendChild(par);
     });
   })
-  .catch(error => console.error('Error loading publucations data:', error));
+  .catch(error => console.error('Error loading publications data:', error));
 fetch('/data/patents.json')
   .then(response => response.json())
   .then(patents => {
