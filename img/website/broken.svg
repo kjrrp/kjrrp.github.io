@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-label="Image unavailable">
+  <g fill="none" stroke="#8a8f94" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M140 95h55l-12 30 20 25-15 35h-48a10 10 0 0 1-10-10V105a10 10 0 0 1 10-10z"/>
+    <path d="M215 95h45a10 10 0 0 1 10 10v70a10 10 0 0 1-10 10h-37l14-32-20-25z"/>
+    <path d="M140 170l22-24 18 18"/>
+    <path d="M230 160l12-12 28 28"/>
+    <circle cx="242" cy="120" r="8"/>
+  </g>
+  <text x="200" y="228" text-anchor="middle" fill="#8a8f94" font-family="Helvetica, Arial, sans-serif" font-size="20">Image unavailable</text>
+</svg>
