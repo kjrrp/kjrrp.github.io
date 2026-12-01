@@ -71,6 +71,7 @@
     .chart .ref { stroke: var(--ref); stroke-width: 1.25; fill: none; }
     .chart .ref-dash { stroke-dasharray: 5 4; }
     .chart .ref-dot { stroke-dasharray: 1.5 3; stroke-linecap: round; stroke-width: 1.75; }
+    .chart .ref-solid { stroke-opacity: 0.55; }
     .chart .line { stroke: var(--series-1); stroke-width: 2; fill: none; stroke-linejoin: round; }
     .chart .area { fill: var(--series-1); fill-opacity: 0.08; }
     .chart .label { fill: var(--heading); }
@@ -87,8 +88,9 @@
     .swatch { width: 0.75rem; height: 0.75rem; border-radius: 2px; background: var(--series-1); }
     .swatch.s2 { background: var(--series-2); }
     .swatch.accent { background: var(--accent); }
-    .swatch.dash, .swatch.dot { height: 0; width: 1.25rem; background: none; border-top: 1.5px dashed var(--ref); border-radius: 0; }
+    .swatch.dash, .swatch.dot, .swatch.solid { height: 0; width: 1.25rem; background: none; border-top: 1.5px dashed var(--ref); border-radius: 0; }
     .swatch.dot { border-top-style: dotted; border-top-width: 2px; }
+    .swatch.solid { border-top-style: solid; opacity: 0.55; }
 
     .tooltip {
         position: absolute; z-index: 5; pointer-events: none;
@@ -163,7 +165,8 @@
             <ul class="legend">
                 <li><i class="swatch"></i>Leisure</li>
                 <li><i class="swatch s2"></i>Work</li>
-                <li><i class="swatch dash"></i>Average French person (travel)</li>
+                <li><i class="swatch dash"></i>Average French person (all emissions)</li>
+                <li><i class="swatch solid"></i>World average (all emissions)</li>
                 <li><i class="swatch dot"></i>IPCC per-person target</li>
             </ul>
             <div class="chart" id="chart-yearly"></div>
@@ -177,7 +180,7 @@
 
         <section id="billionaire">
             <h2 class="section-title">À quoi bon…</h2>
-            <p>The same numbers, on a scale that includes one of Bernard Arnault's jets, at 10&nbsp;000&nbsp;t a year.</p>
+            <p>The same numbers, on a scale that includes Bernard Arnault, at about 10&nbsp;000&nbsp;t a year.</p>
             <div class="chart" id="chart-billionaire"></div>
             <p class="punchline" id="billionaire-punchline"></p>
         </section>
@@ -213,8 +216,12 @@
                Known values come from airline and online calculators. For the others, a model fitted
                on those known routes: short haul (under 3 700 km) costs a fixed 12.7 kg for take-off and landing
                plus 82.6 g per km, long haul 86 g per km. References are yearly per-person figures:
-               4.4 t for an average French person's travel, 2 t for the IPCC target (all emissions, not only travel),
-               10 000 t for one of Bernard Arnault's jets.</p>
+               8.3 t for an average French person's whole carbon footprint in 2025
+               (<a href="https://www.statistiques.developpement-durable.gouv.fr/edition-numerique/chiffres-cles-du-climat/fr/18-empreinte-carbone-et-emissions-territoriales">SDES</a>),
+               6.4 t for the world average in 2023 (same source),
+               2 t for the IPCC target (all three cover all emissions, not only travel),
+               about 10 000 t for Bernard Arnault's personal footprint: jets, yachts and homes, 2018 data
+               (<a href="https://www.statista.com/statistics/1639242/carbon-footprint-ultra-rich">Statista</a>).</p>
         </section>
         <p class="back-link"><a href="./index.html">&curren; Index &curren;</a></p>
     </main>
@@ -228,7 +235,7 @@
     // Everything below is computed from /data/travel.json (the flight log),
     // /data/airports.json (IATA code -> [lat, lon]) and /data/co2_known.json
     // (sourced CO² per route, "FROM-TO": kg; other routes use the model below).
-    const REFERENCES = { french: 4400, ipcc: 2000, billionaire: 10000000 };  // kg / year
+    const REFERENCES = { french: 8300, world: 6400, ipcc: 2000, billionaire: 10000000 };  // kg / year
     const BONUS_VISITS = { ORY: 20, PTP: 20 };  // 1987-2000, before the flight log starts
 
     // Emission model fitted on the sourced routes (same as emission_model.py)
@@ -363,7 +370,7 @@
             if (i % labelEvery === 0)
                 text(svg, x(i) + bw / 2, H - 8, labelEvery > 1 ? String(d.year) : `'${String(d.year).slice(2)}`, { 'text-anchor': 'middle' });
         });
-        for (const [v, cls, label] of [[ref.french, 'ref-dash', 'French avg'], [ref.ipcc, 'ref-dot', 'IPCC']]) {
+        for (const [v, cls, label] of [[ref.french, 'ref-dash', 'French avg'], [ref.world, 'ref-solid', 'World avg'], [ref.ipcc, 'ref-dot', 'IPCC']]) {
             el('line', { class: `ref ${cls}`, x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }, svg);
             text(svg, m.l + 4, y(v) - 5, `${label} · ${fmt(v / 1000, 1)} t`, { class: 'label', 'font-size': 10.5 });
         }
@@ -423,14 +430,15 @@
     function drawBillionaire(container) {
         const rows = [
             ['IPCC target', ref.ipcc, 'ref'],
+            ['World average', ref.world, 'ref'],
             ['Average French person', ref.french, 'ref'],
             [`Me, worst year (${peak.year})`, peak.total, 's1'],
             [`Me, all ${years.length} years`, total, 's1'],
-            ["One of Bernard Arnault's jets", ref.billionaire, 'accent'],
+            ['Bernard Arnault', ref.billionaire, 'accent'],
         ];
         const W = container.clientWidth, rowH = 34, labelW = Math.min(190, Math.max(162, W * 0.42));
         const H = rows.length * rowH + 4;
-        const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': "Yearly emissions compared with one of Bernard Arnault's jets" });
+        const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': "Yearly emissions compared with Bernard Arnault's" });
         const bw = W - labelW - 70;
         rows.forEach(([label, v, cls], i) => {
             const yy = i * rowH + 6;
@@ -443,7 +451,7 @@
         const hours = total / ref.billionaire * 365 * 24;
         const span = hours < 48 ? `${fmt(hours, 0)} hours` : `${fmt(hours / 24, 1)} days`;
         document.getElementById('billionaire-punchline').innerHTML =
-            `Everything I have flown in ${years.length} years, one of his jets emits in <em>${span}</em>.`;
+            `Everything I have flown in ${years.length} years, Bernard Arnault emits in <em>${span}</em>.`;
     }
 
     // Routes map: equirectangular projection, great circle arcs
@@ -538,7 +546,7 @@
         document.getElementById('yearly-range').textContent = `${first} – ${last}`;
         const above = years.filter(y => y.total > ref.french).length;
         document.getElementById('yearly-note').textContent =
-            `${above} of ${years.length} years above the average French person's travel emissions. ` +
+            `${above} of ${years.length} years above the average French person's whole carbon footprint, from flying alone. ` +
             `Leisure is ${Math.round(years.reduce((s, y) => s + y.leisure, 0) / total * 100)}% of the total.`;
 
         const max = peak.total;
