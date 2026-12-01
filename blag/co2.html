@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CO² · Kévin Phemius</title>
+    <meta name="description" content="Every flight since 2000 and the CO² it emitted.">
+    <meta name="theme-color" content="#2b2b2b">
+    <link rel="icon" href="/img/website/favicon.png">
+    <link rel="preload" href="/font/CantataOne.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/stylesheets/cantata-one.css">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <script src="/js/theme.js"></script>
+    <script src="/js/header-footer.js" defer></script>
+    <style>
+    /* Page specific: base styles come from /stylesheets/style.css
+    ================================================== */
+    :root {
+        --series-1: #2b2b2b;     /* leisure / me */
+        --series-2: #8a8f94;     /* work */
+        --accent: #c4561c;       /* Bernard Arnault */
+        --ref: #5c6166;
+        --land: rgba(0, 0, 0, 0.06);
+    }
+    :root[data-theme="dark"] {
+        --series-1: #ececec;
+        --series-2: #7d8288;
+        --accent: #f47230;
+        --ref: #a3a3a3;
+        --land: rgba(255, 255, 255, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+            --series-1: #ececec;
+            --series-2: #7d8288;
+            --accent: #f47230;
+            --ref: #a3a3a3;
+            --land: rgba(255, 255, 255, 0.05);
+        }
+    }
+
+    .intro { font-size: inherit; }
+    .intro p:first-of-type { font-family: var(--font-display); font-size: 1.25em; color: var(--heading); line-height: 1.4; }
+    .section-title small { font-family: var(--font-body); font-size: 0.8rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+        margin: 2rem 0 0;
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+    }
+    .stat { padding: 1rem 0.25rem 0.9rem; }
+    .stat b {
+        display: block;
+        font-family: var(--font-display); font-weight: 400;
+        font-size: 1.9rem; line-height: 1.1; color: var(--heading);
+        font-variant-numeric: tabular-nums;
+    }
+    .stat span { display: block; font-size: 0.78rem; line-height: 1.35; color: var(--muted); }
+
+    .chart { position: relative; margin: 1rem 0 0.5rem; }
+    .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .chart text { font-family: var(--font-body); fill: var(--muted); }
+    .chart .axis-line { stroke: var(--rule); }
+    .chart .grid { stroke: var(--rule); stroke-opacity: 0.6; }
+    .chart .s1 { fill: var(--series-1); }
+    .chart .s2 { fill: var(--series-2); }
+    .chart .accent { fill: var(--accent); }
+    .chart .ref { stroke: var(--ref); stroke-width: 1.25; fill: none; }
+    .chart .ref-dash { stroke-dasharray: 5 4; }
+    .chart .ref-dot { stroke-dasharray: 1.5 3; stroke-linecap: round; stroke-width: 1.75; }
+    .chart .line { stroke: var(--series-1); stroke-width: 2; fill: none; stroke-linejoin: round; }
+    .chart .area { fill: var(--series-1); fill-opacity: 0.08; }
+    .chart .label { fill: var(--heading); }
+    .chart .hit { fill: transparent; cursor: default; }
+    .chart .bar-hover { fill: var(--heading); fill-opacity: 0.06; }
+    .chart .land { fill: var(--land); stroke: none; }
+    .chart .graticule { stroke: var(--rule); stroke-opacity: 0.5; fill: none; }
+    .chart .route { stroke: var(--series-1); stroke-opacity: 0.28; fill: none; stroke-width: 1; }
+    .chart .route.work { stroke: var(--accent); stroke-opacity: 0.45; }
+    .chart .airport { fill: var(--series-1); stroke: var(--paper); stroke-width: 1; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 0; padding: 0; list-style: none; font-size: 0.8rem; color: var(--muted); }
+    .legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .swatch { width: 0.75rem; height: 0.75rem; border-radius: 2px; background: var(--series-1); }
+    .swatch.s2 { background: var(--series-2); }
+    .swatch.accent { background: var(--accent); }
+    .swatch.dash, .swatch.dot { height: 0; width: 1.25rem; background: none; border-top: 1.5px dashed var(--ref); border-radius: 0; }
+    .swatch.dot { border-top-style: dotted; border-top-width: 2px; }
+
+    .tooltip {
+        position: absolute; z-index: 5; pointer-events: none;
+        padding: 0.45rem 0.65rem; border-radius: 6px;
+        background: var(--bg); color: var(--masthead-text);
+        font-size: 0.78rem; line-height: 1.45; white-space: nowrap;
+        box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+        opacity: 0; transition: opacity 0.12s;
+        font-variant-numeric: tabular-nums;
+    }
+    :root[data-theme="dark"] .tooltip { background: #dddddd; color: var(--charcoal); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tooltip { background: #dddddd; color: var(--charcoal); } }
+    .tooltip b { font-weight: 700; }
+
+    .note { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    .punchline { font-family: var(--font-display); font-size: 1.15em; color: var(--heading); line-height: 1.45; }
+    .punchline em { font-style: normal; color: var(--accent); }
+
+    details.year { border-bottom: 1px solid var(--rule); }
+    details.year:first-of-type { border-top: 1px solid var(--rule); }
+    details.year summary {
+        display: grid; grid-template-columns: 3.5rem 1fr auto; align-items: center; gap: 1rem;
+        padding: 0.55rem 0; cursor: pointer; list-style: none; font-variant-numeric: tabular-nums;
+    }
+    details.year summary::-webkit-details-marker { display: none; }
+    details.year summary:hover .yr { text-decoration: underline; text-underline-offset: 0.2em; }
+    .yr { color: var(--heading); font-weight: 700; }
+    .yr::before { content: "+"; display: inline-block; width: 1em; color: var(--muted); font-weight: 400; }
+    details[open] .yr::before { content: "−"; }
+    .minibar { display: flex; height: 0.5rem; border-radius: 2px; overflow: hidden; background: transparent; }
+    .minibar i { display: block; height: 100%; }
+    .minibar .l { background: var(--series-1); }
+    .minibar .w { background: var(--series-2); }
+    .yt { font-size: 0.85rem; color: var(--muted); min-width: 4.5rem; text-align: right; }
+    table.trips { width: 100%; border-collapse: collapse; margin: 0 0 1rem; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+    table.trips th { text-align: left; font-weight: 400; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0; }
+    table.trips td { padding: 0.25rem 0; border-top: 1px solid var(--rule); }
+    table.trips .num { text-align: right; }
+    .tag { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .tag.work { color: var(--accent); }
+
+    .airport-list { columns: 4 7rem; column-gap: 1.5rem; margin: 0.5rem 0 0; padding: 0; list-style: none; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+    .airport-list li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); padding: 0.15rem 0; break-inside: avoid; }
+    .airport-list span { color: var(--muted); }
+    details.more summary { cursor: pointer; font-size: 0.9rem; color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; margin-top: 0.75rem; width: fit-content; }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="masthead">
+        <a class="brand" href="/">K.</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="/blag/index.html">Blog</a>
+            <a href="#yearly">Emissions</a>
+            <a href="#routes">Routes</a>
+            <a href="#airports">Airports</a>
+        </nav>
+    </header>
+
+    <main id="content" class="page">
+        <header class="intro">
+            <h1>CO² · Flying since <span data-fill="first-year"></span></h1>
+            <p>Every flight I have taken since <span data-fill="first-year"></span>, and what it cost the atmosphere.</p>
+            <p>Each leg is counted once per passenger (me). When I had no source for a flight,
+               its emission is estimated from the great circle distance between the two airports
+               (see <a href="#method">method</a>).</p>
+            <div class="stats" id="stats"></div>
+        </header>
+
+        <section id="yearly">
+            <h2 class="section-title">Year by year <small id="yearly-range"></small></h2>
+            <ul class="legend">
+                <li><i class="swatch"></i>Leisure</li>
+                <li><i class="swatch s2"></i>Work</li>
+                <li><i class="swatch dash"></i>Average French person (travel)</li>
+                <li><i class="swatch dot"></i>IPCC per-person target</li>
+            </ul>
+            <div class="chart" id="chart-yearly"></div>
+            <p class="note" id="yearly-note"></p>
+        </section>
+
+        <section id="cumulative">
+            <h2 class="section-title">Cumulative <small id="cumul-total"></small></h2>
+            <div class="chart" id="chart-cumulative"></div>
+        </section>
+
+        <section id="billionaire">
+            <h2 class="section-title">À quoi bon…</h2>
+            <p>The same numbers, on a scale that includes one of Bernard Arnault's jets, at 10&nbsp;000&nbsp;t a year.</p>
+            <div class="chart" id="chart-billionaire"></div>
+            <p class="punchline" id="billionaire-punchline"></p>
+        </section>
+
+        <section id="routes">
+            <h2 class="section-title">Routes <small id="routes-count"></small></h2>
+            <ul class="legend">
+                <li><i class="swatch"></i>Leisure</li>
+                <li><i class="swatch accent"></i>Work</li>
+            </ul>
+            <div class="chart" id="chart-map"></div>
+            <p class="note">Great circle arcs between airports, dot size by number of visits. No coastlines: the routes draw the map.</p>
+        </section>
+
+        <section id="airports">
+            <h2 class="section-title">Airports <small id="airports-count"></small></h2>
+            <div class="chart" id="chart-airports"></div>
+            <p class="note" id="airports-note"></p>
+            <details class="more">
+                <summary>All airports</summary>
+                <ul class="airport-list" id="airport-list"></ul>
+            </details>
+        </section>
+
+        <section id="trips">
+            <h2 class="section-title">Every flight</h2>
+            <div id="trip-years"></div>
+        </section>
+
+        <section id="method">
+            <h2>Method</h2>
+            <p class="note">Flights are read from <a href="/data/travel.json">travel.json</a>.
+               Known values come from airline and online calculators. For the others, a model fitted
+               on those known routes: short haul (under 3 700 km) costs a fixed 12.7 kg for take-off and landing
+               plus 82.6 g per km, long haul 86 g per km. References are yearly per-person figures:
+               4.4 t for an average French person's travel, 2 t for the IPCC target (all emissions, not only travel),
+               10 000 t for one of Bernard Arnault's jets.</p>
+        </section>
+        <p class="back-link"><a href="./index.html">&curren; Index &curren;</a></p>
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div id="footer-placeholder"></div>
+    </footer>
+
+    <script>
+    (async function () {
+    // Everything below is computed from /data/travel.json (the flight log),
+    // /data/airports.json (IATA code -> [lat, lon]) and /data/co2_known.json
+    // (sourced CO² per route, "FROM-TO": kg; other routes use the model below).
+    const REFERENCES = { french: 4400, ipcc: 2000, billionaire: 10000000 };  // kg / year
+    const BONUS_VISITS = { ORY: 20, PTP: 20 };  // 1987-2000, before the flight log starts
+
+    // Emission model fitted on the sourced routes (same as emission_model.py)
+    const EARTH_RADIUS_KM = 6371.0088, SHORT_HAUL_LIMIT_KM = 3700, LTO_KG = 12.69;
+    const SHORT_HAUL_KG_PER_KM = 0.0826, LONG_HAUL_KG_PER_KM = SHORT_HAUL_KG_PER_KM + LTO_KG / SHORT_HAUL_LIMIT_KM;
+    function greatCircle([lat1, lon1], [lat2, lon2]) {
+        const r = Math.PI / 180, dphi = (lat2 - lat1) * r, dl = (lon2 - lon1) * r;
+        const a = Math.sin(dphi / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(dl / 2) ** 2;
+        return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(a));
+    }
+    const co2FromDistance = d => d <= 0 ? 0 : d < SHORT_HAUL_LIMIT_KM ? LTO_KG + SHORT_HAUL_KG_PER_KM * d : LONG_HAUL_KG_PER_KM * d;
+
+    async function loadData() {
+        const get = url => fetch(url).then(r => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });
+        const [travel, coords, known] = await Promise.all(
+            ['/data/travel.json', '/data/airports.json', '/data/co2_known.json'].map(get));
+        const trips = [], visits = {}, byYear = {};
+        for (const [year, list] of Object.entries(travel.trips)) {
+            const y = (byYear[+year] = { year: +year, total: 0, leisure: 0, work: 0 });
+            for (const t of list) {
+                const a = coords[t.from], b = coords[t.to];
+                if (!a || !b) console.warn(`CO²: unknown airport in ${t.from} → ${t.to}, add it to /data/airports.json`);
+                const km = a && b ? greatCircle(a, b) : 0;
+                const co2 = known[`${t.from}-${t.to}`] ?? co2FromDistance(km);
+                trips.push({ year: +year, reason: t.reason, from: t.from, to: t.to, co2, km: Math.round(km) });
+                y.total += co2;
+                y[t.reason === 'work' ? 'work' : 'leisure'] += co2;
+                for (const code of [t.from, t.to]) visits[code] = (visits[code] || 0) + 1;
+            }
+        }
+        for (const [code, n] of Object.entries(BONUS_VISITS)) visits[code] = (visits[code] || 0) + n;
+        const ys = Object.keys(byYear).map(Number), min = Math.min(...ys), max = Math.max(...ys);
+        const years = [];
+        for (let y = min; y <= max; y++) years.push(byYear[y] || { year: y, total: 0, leisure: 0, work: 0 });
+        trips.sort((p, q) => q.year - p.year);  // newest year first, file order within a year
+        const airports = Object.entries(visits)
+            .sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0]))
+            .map(([code, n]) => ({ code, visits: n, coords: coords[code] || null }));
+        const bonusVisits = Object.values(BONUS_VISITS).reduce((s, n) => s + n, 0);
+        return { years, trips, airports, bonusVisits, references: REFERENCES };
+    }
+
+    let DATA;
+    try {
+        DATA = await loadData();
+    } catch (err) {
+        console.error(err);
+        document.getElementById('stats').innerHTML = '<p class="note">Could not load the flight data.</p>';
+        return;
+    }
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const fmt = (v, d = 0) => v.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/,/g, ' ');
+    const tonnes = (kg, d = 1) => fmt(kg / 1000, d) + ' t';
+    const kgOrT = kg => kg >= 1000 ? tonnes(kg) : fmt(kg) + ' kg';
+
+    function el(name, attrs = {}, parent) {
+        const node = document.createElementNS(NS, name);
+        for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+        if (parent) parent.append(node);
+        return node;
+    }
+    function text(parent, x, y, str, attrs = {}) {
+        const t = el('text', { x, y, 'font-size': 11, ...attrs }, parent);
+        t.textContent = str;
+        return t;
+    }
+    function niceStep(max, ticks = 5) {
+        const raw = max / ticks;
+        const pow = 10 ** Math.floor(Math.log10(raw));
+        return [1, 2, 2.5, 5, 10].map(m => m * pow).find(s => s >= raw);
+    }
+
+    // Shared tooltip
+    function tooltip(container) {
+        const tip = document.createElement('div');
+        tip.className = 'tooltip';
+        container.append(tip);
+        return {
+            show(html, x, y) {
+                tip.innerHTML = html;
+                tip.style.opacity = 1;
+                const w = tip.offsetWidth, cw = container.clientWidth;
+                tip.style.left = Math.max(0, Math.min(cw - w, x - w / 2)) + 'px';
+                tip.style.top = (y - tip.offsetHeight - 10) + 'px';
+            },
+            hide() { tip.style.opacity = 0; }
+        };
+    }
+
+    // Derived data
+    const years = DATA.years;
+    const totals = years.map(y => y.total);
+    const total = totals.reduce((a, b) => a + b, 0);
+    const peak = years.reduce((a, b) => (b.total > a.total ? b : a));
+    const km = DATA.trips.reduce((a, t) => a + t.km, 0);
+    const ref = DATA.references;
+    const first = years[0].year, last = years[years.length - 1].year;
+
+    // Intro + stats
+    document.querySelectorAll('[data-fill="first-year"]').forEach(n => n.textContent = first);
+    const stats = [
+        [tonnes(total, 0), 'CO² in total'],
+        [fmt(DATA.trips.length), 'flights'],
+        [fmt(km / 1000, 0) + 'k', `km, ${fmt(km / 40075, 0)}× the Equator`],
+        [fmt(DATA.airports.length), 'airports'],
+        [tonnes(peak.total), `worst year (${peak.year})`],
+    ];
+    document.getElementById('stats').innerHTML = stats.map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+
+    // Year by year: stacked leisure/work bars with the reference lines
+    function drawYearly(container) {
+        const W = container.clientWidth, H = Math.max(240, Math.min(340, W * 0.55));
+        const m = { t: 12, r: 8, b: 26, l: 40 };
+        const iw = W - m.l - m.r, ih = H - m.t - m.b;
+        const ymax = Math.max(peak.total, ref.french) * 1.08;
+        const step = niceStep(ymax);
+        const y = v => m.t + ih - (v / ymax) * ih;
+        const band = iw / years.length, bw = Math.max(2, band * 0.7);
+        const x = i => m.l + i * band + (band - bw) / 2;
+        const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Yearly CO² emissions, leisure and work' });
+
+        for (let v = 0; v <= ymax; v += step) {
+            el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: v ? 'grid' : 'axis-line' }, svg);
+            text(svg, m.l - 6, y(v) + 4, v ? fmt(v / 1000, step < 1000 ? 1 : 0) + ' t' : '0', { 'text-anchor': 'end' });
+        }
+        const labelEvery = Math.ceil(years.length / Math.floor(iw / 38));
+        const hover = el('rect', { class: 'bar-hover', y: m.t, height: ih, width: band, opacity: 0 }, svg);
+        years.forEach((d, i) => {
+            el('rect', { class: 's1', x: x(i), width: bw, y: y(d.leisure), height: y(0) - y(d.leisure), rx: 1 }, svg);
+            el('rect', { class: 's2', x: x(i), width: bw, y: y(d.total), height: y(d.leisure) - y(d.total), rx: 1 }, svg);
+            if (i % labelEvery === 0)
+                text(svg, x(i) + bw / 2, H - 8, labelEvery > 1 ? String(d.year) : `'${String(d.year).slice(2)}`, { 'text-anchor': 'middle' });
+        });
+        for (const [v, cls, label] of [[ref.french, 'ref-dash', 'French avg'], [ref.ipcc, 'ref-dot', 'IPCC']]) {
+            el('line', { class: `ref ${cls}`, x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }, svg);
+            text(svg, m.l + 4, y(v) - 5, `${label} · ${fmt(v / 1000, 1)} t`, { class: 'label', 'font-size': 10.5 });
+        }
+        const tip = tooltip(container);
+        years.forEach((d, i) => {
+            const hit = el('rect', { class: 'hit', x: m.l + i * band, y: m.t, width: band, height: ih }, svg);
+            hit.addEventListener('pointerenter', () => {
+                hover.setAttribute('x', m.l + i * band); hover.setAttribute('opacity', 1);
+                const n = DATA.trips.filter(t => t.year === d.year).length;
+                tip.show(`<b>${d.year}</b> · ${kgOrT(d.total)}<br>Leisure ${kgOrT(d.leisure)} · Work ${kgOrT(d.work)}<br>${n} flight${n === 1 ? '' : 's'}`,
+                         (x(i) + bw / 2) / W * container.clientWidth, y(d.total) / H * svg.clientHeight);
+            });
+            hit.addEventListener('pointerleave', () => { hover.setAttribute('opacity', 0); tip.hide(); });
+        });
+        container.append(svg);
+    }
+
+    // Cumulative line
+    function drawCumulative(container) {
+        let acc = 0;
+        const cumul = years.map(d => (acc += d.total));
+        const W = container.clientWidth, H = Math.max(200, Math.min(280, W * 0.42));
+        const m = { t: 12, r: 44, b: 26, l: 40 };
+        const iw = W - m.l - m.r, ih = H - m.t - m.b;
+        const ymax = acc * 1.05, step = niceStep(ymax, 4);
+        const x = i => m.l + (i / (years.length - 1)) * iw;
+        const y = v => m.t + ih - (v / ymax) * ih;
+        const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Cumulative CO² emissions' });
+        for (let v = 0; v <= ymax; v += step) {
+            el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: v ? 'grid' : 'axis-line' }, svg);
+            text(svg, m.l - 6, y(v) + 4, v ? fmt(v / 1000) + ' t' : '0', { 'text-anchor': 'end' });
+        }
+        const pts = cumul.map((v, i) => `${x(i)},${y(v)}`);
+        el('path', { class: 'area', d: `M${x(0)},${y(0)}L${pts.join('L')}L${x(years.length - 1)},${y(0)}Z` }, svg);
+        el('path', { class: 'line', d: `M${pts.join('L')}` }, svg);
+        const lx = x(years.length - 1), ly = y(acc);
+        el('circle', { cx: lx, cy: ly, r: 3.5, class: 's1' }, svg);
+        text(svg, lx + 7, ly + 4, tonnes(acc, 0), { class: 'label', 'font-size': 12 });
+        const labelEvery = Math.ceil(years.length / Math.floor(iw / 44));
+        years.forEach((d, i) => { if (i % labelEvery === 0) text(svg, x(i), H - 8, d.year, { 'text-anchor': 'middle' }); });
+
+        const tip = tooltip(container);
+        const dot = el('circle', { r: 4, class: 's1', opacity: 0 }, svg);
+        const hit = el('rect', { class: 'hit', x: m.l, y: m.t, width: iw, height: ih }, svg);
+        hit.addEventListener('pointermove', e => {
+            const r = svg.getBoundingClientRect();
+            const i = Math.max(0, Math.min(years.length - 1, Math.round(((e.clientX - r.left) / r.width * W - m.l) / iw * (years.length - 1))));
+            dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(cumul[i])); dot.setAttribute('opacity', 1);
+            tip.show(`<b>${years[i].year}</b> · ${tonnes(cumul[i])} so far`, x(i) / W * r.width, y(cumul[i]) / H * r.height);
+        });
+        hit.addEventListener('pointerleave', () => { dot.setAttribute('opacity', 0); tip.hide(); });
+        container.append(svg);
+        document.getElementById('cumul-total').textContent = `${tonnes(acc, 0)} over ${years.length} years`;
+    }
+
+    // À quoi bon: linear horizontal bars, so everything but the billionaire flattens to nothing
+    function drawBillionaire(container) {
+        const rows = [
+            ['IPCC target', ref.ipcc, 'ref'],
+            ['Average French person', ref.french, 'ref'],
+            [`Me, worst year (${peak.year})`, peak.total, 's1'],
+            [`Me, all ${years.length} years`, total, 's1'],
+            ["One of Bernard Arnault's jets", ref.billionaire, 'accent'],
+        ];
+        const W = container.clientWidth, rowH = 34, labelW = Math.min(190, Math.max(162, W * 0.42));
+        const H = rows.length * rowH + 4;
+        const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': "Yearly emissions compared with one of Bernard Arnault's jets" });
+        const bw = W - labelW - 70;
+        rows.forEach(([label, v, cls], i) => {
+            const yy = i * rowH + 6;
+            text(svg, 0, yy + 15, label, { 'font-size': 12, class: cls === 'accent' ? 'label' : '' });
+            el('rect', { x: labelW, y: yy + 4, width: Math.max(1.5, (v / ref.billionaire) * bw), height: 14, rx: 2,
+                         class: cls === 'ref' ? 's2' : cls }, svg);
+            text(svg, labelW + Math.max(1.5, (v / ref.billionaire) * bw) + 6, yy + 15, tonnes(v, v >= 10000 ? 0 : 1), { 'font-size': 11.5, class: 'label' });
+        });
+        container.append(svg);
+        const hours = total / ref.billionaire * 365 * 24;
+        const span = hours < 48 ? `${fmt(hours, 0)} hours` : `${fmt(hours / 24, 1)} days`;
+        document.getElementById('billionaire-punchline').innerHTML =
+            `Everything I have flown in ${years.length} years, one of his jets emits in <em>${span}</em>.`;
+    }
+
+    // Routes map: equirectangular projection, great circle arcs
+    function drawMap(container) {
+        const coords = Object.fromEntries(DATA.airports.filter(a => a.coords).map(a => [a.code, a.coords]));
+        // Crop the equirectangular world to the visited area (plus a margin)
+        const lats = Object.values(coords).map(c => c[0]), lons = Object.values(coords).map(c => c[1]);
+        let [lat0, lat1] = [Math.max(-85, Math.min(...lats) - 10), Math.min(85, Math.max(...lats) + 10)];
+        let [lon0, lon1] = [Math.max(-180, Math.min(...lons) - 15), Math.min(180, Math.max(...lons) + 15)];
+        const minRatio = 0.4;
+        if ((lat1 - lat0) / (lon1 - lon0) < minRatio) {
+            const extra = ((lon1 - lon0) * minRatio - (lat1 - lat0)) / 2;
+            lat0 = Math.max(-85, lat0 - extra); lat1 = Math.min(85, lat1 + extra);
+        }
+        const W = container.clientWidth, H = W * (lat1 - lat0) / (lon1 - lon0);
+        const proj = ([lat, lon]) => [(lon - lon0) / (lon1 - lon0) * W, (lat1 - lat) / (lat1 - lat0) * H];
+        const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Map of flight routes' });
+        el('rect', { class: 'land', x: 0, y: 0, width: W, height: H, rx: 6 }, svg);
+        let g = '';
+        for (let lon = -165; lon <= 165; lon += 15) if (lon > lon0 && lon < lon1) { const [gx] = proj([0, lon]); g += `M${gx},0V${H}`; }
+        for (let lat = -75; lat <= 75; lat += 15) if (lat > lat0 && lat < lat1) { const [, gy] = proj([lat, 0]); g += `M0,${gy}H${W}`; }
+        el('clipPath', { id: 'map-clip' }, svg).append(el('rect', { width: W, height: H, rx: 6 }));
+        const routes = el('g', { 'clip-path': 'url(#map-clip)' });
+        el('path', { class: 'graticule', d: g }, svg);
+
+        const rad = Math.PI / 180;
+        function arc(a, b, n = 48) {
+            const [la1, lo1, la2, lo2] = [a[0] * rad, a[1] * rad, b[0] * rad, b[1] * rad];
+            const p1 = [Math.cos(la1) * Math.cos(lo1), Math.cos(la1) * Math.sin(lo1), Math.sin(la1)];
+            const p2 = [Math.cos(la2) * Math.cos(lo2), Math.cos(la2) * Math.sin(lo2), Math.sin(la2)];
+            const omega = Math.acos(Math.min(1, p1[0] * p2[0] + p1[1] * p2[1] + p1[2] * p2[2]));
+            if (omega < 1e-6) return '';
+            let d = '', prevLon = null;
+            for (let i = 0; i <= n; i++) {
+                const t = i / n, s1 = Math.sin((1 - t) * omega) / Math.sin(omega), s2 = Math.sin(t * omega) / Math.sin(omega);
+                const p = p1.map((c, k) => s1 * c + s2 * p2[k]);
+                const lat = Math.atan2(p[2], Math.hypot(p[0], p[1])) / rad, lon = Math.atan2(p[1], p[0]) / rad;
+                const [px, py] = proj([lat, lon]);
+                d += (prevLon === null || Math.abs(lon - prevLon) > 180 ? 'M' : 'L') + px.toFixed(1) + ',' + py.toFixed(1);
+                prevLon = lon;
+            }
+            return d;
+        }
+        const seen = new Map();
+        for (const t of DATA.trips) {
+            if (!coords[t.from] || !coords[t.to]) continue;
+            const key = [t.from, t.to].sort().join('-') + t.reason;
+            if (!seen.has(key)) seen.set(key, t);
+        }
+        // leisure first so work arcs sit on top
+        [...seen.values()].sort((a, b) => (a.reason === 'work') - (b.reason === 'work')).forEach(t =>
+            el('path', { class: 'route' + (t.reason === 'work' ? ' work' : ''), d: arc(coords[t.from], coords[t.to]) }, routes));
+        svg.append(routes);
+
+        const tip = tooltip(container);
+        const maxV = DATA.airports[0].visits;
+        [...DATA.airports].reverse().forEach(a => {
+            if (!a.coords) return;
+            const [cx, cy] = proj(a.coords);
+            const c = el('circle', { class: 'airport', cx, cy, r: 1.6 + 4.5 * Math.sqrt(a.visits / maxV) }, svg);
+            c.addEventListener('pointerenter', () => {
+                const r = svg.getBoundingClientRect();
+                tip.show(`<b>${a.code}</b> · ${a.visits} visit${a.visits === 1 ? '' : 's'}`, cx / W * r.width, cy / H * r.height);
+            });
+            c.addEventListener('pointerleave', () => tip.hide());
+        });
+        container.append(svg);
+        document.getElementById('routes-count').textContent = `${new Set([...seen.values()].map(t => [t.from, t.to].sort().join('-'))).size} distinct routes`;
+    }
+
+    // Airports: top 20 as horizontal bars, then the whole list
+    function drawAirports(container) {
+        const top = DATA.airports.slice(0, 20);
+        const W = container.clientWidth, rowH = 22, H = top.length * rowH;
+        const labelW = 40, bw = W - labelW - 36, max = top[0].visits;
+        const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Most visited airports' });
+        top.forEach((a, i) => {
+            const yy = i * rowH;
+            text(svg, 0, yy + 15, a.code, { 'font-size': 12, class: 'label', 'font-weight': 700 });
+            el('rect', { class: 's1', x: labelW, y: yy + 5, width: a.visits / max * bw, height: 12, rx: 2 }, svg);
+            text(svg, labelW + a.visits / max * bw + 6, yy + 15, a.visits, { 'font-size': 11.5 });
+        });
+        container.append(svg);
+    }
+
+    function renderLists() {
+        const visits = DATA.airports.reduce((s, a) => s + a.visits, 0);
+        document.getElementById('airports-count').textContent = `${DATA.airports.length} airports · ${fmt(visits)} visits`;
+        document.getElementById('airports-note').textContent =
+            `Each flight counts one visit at each end. Includes ${DATA.bonusVisits} visits to ORY and PTP from 1987 to 2000, before the flight log starts.`;
+        document.getElementById('airport-list').innerHTML = DATA.airports.map(a => `<li>${a.code}<span>${a.visits}</span></li>`).join('');
+        document.getElementById('yearly-range').textContent = `${first} – ${last}`;
+        const above = years.filter(y => y.total > ref.french).length;
+        document.getElementById('yearly-note').textContent =
+            `${above} of ${years.length} years above the average French person's travel emissions. ` +
+            `Leisure is ${Math.round(years.reduce((s, y) => s + y.leisure, 0) / total * 100)}% of the total.`;
+
+        const max = peak.total;
+        document.getElementById('trip-years').innerHTML = [...years].reverse().filter(y => y.total > 0).map(y => {
+            const rows = DATA.trips.filter(t => t.year === y.year).map(t =>
+                `<tr><td>${t.from} → ${t.to}</td><td><span class="tag ${t.reason}">${t.reason}</span></td>` +
+                `<td class="num">${fmt(t.km)} km</td><td class="num">${fmt(t.co2)} kg</td></tr>`).join('');
+            return `<details class="year"><summary><span class="yr">${y.year}</span>` +
+                `<span class="minibar"><i class="l" style="width:${y.leisure / max * 100}%"></i><i class="w" style="width:${y.work / max * 100}%"></i></span>` +
+                `<span class="yt">${kgOrT(y.total)}</span></summary>` +
+                `<table class="trips"><thead><tr><th>Route</th><th>Reason</th><th class="num">Distance</th><th class="num">CO²</th></tr></thead><tbody>${rows}</tbody></table></details>`;
+        }).join('');
+    }
+
+    const charts = [['chart-yearly', drawYearly], ['chart-cumulative', drawCumulative],
+                    ['chart-billionaire', drawBillionaire], ['chart-map', drawMap], ['chart-airports', drawAirports]];
+    function drawAll() {
+        for (const [id, draw] of charts) { const c = document.getElementById(id); c.replaceChildren(); draw(c); }
+    }
+    renderLists();
+    drawAll();
+    let lastW = 0;
+    new ResizeObserver(entries => {
+        const w = Math.round(entries[0].contentRect.width);
+        if (w !== lastW) { lastW = w; drawAll(); }
+    }).observe(document.getElementById('chart-yearly').parentElement);
+    })();
+    </script>
+</body>
+</html>

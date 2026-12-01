@@ -1,0 +1,1077 @@
+{
+    "trips": {
+        "2026": [
+            {
+                "reason": "leisure",
+                "from": "CTA",
+                "to": "ORY"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "NBO"
+            },
+            {
+                "reason": "leisure",
+                "from": "ARK",
+                "to": "ZNZ"
+            },
+            {
+                "reason": "leisure",
+                "from": "ZNZ",
+                "to": "DAR"
+            },
+            {
+                "reason": "leisure",
+                "from": "DAR",
+                "to": "ZNZ"
+            },
+            {
+                "reason": "leisure",
+                "from": "ZNZ",
+                "to": "NBO"
+            },
+            {
+                "reason": "leisure",
+                "from": "NBO",
+                "to": "CDG"
+            },
+            {
+                "reason": "work",
+                "from": "CDG",
+                "to": "ATL"
+            },
+            {
+                "reason": "work",
+                "from": "ATL",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "LXR"
+            },
+            {
+                "reason": "leisure",
+                "from": "CAI",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "PTP"
+            },
+            {
+                "reason": "leisure",
+                "from": "PTP",
+                "to": "ORY"
+            }
+        ],
+        "2025": [
+            {
+                "reason": "leisure",
+                "from": "AGP",
+                "to": "ORY"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "RUN"
+            },
+            {
+                "reason": "leisure",
+                "from": "RUN",
+                "to": "ORY"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "AUH"
+            },
+            {
+                "reason": "leisure",
+                "from": "AUH",
+                "to": "MCT"
+            },
+            {
+                "reason": "leisure",
+                "from": "MCT",
+                "to": "AUH"
+            },
+            {
+                "reason": "leisure",
+                "from": "AUH",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "OPO"
+            },
+            {
+                "reason": "leisure",
+                "from": "OPO",
+                "to": "ORY"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "BER"
+            },
+            {
+                "reason": "leisure",
+                "from": "BER",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "HER"
+            },
+            {
+                "reason": "leisure",
+                "from": "HER",
+                "to": "ORY"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "PMI"
+            },
+            {
+                "reason": "leisure",
+                "from": "PMI",
+                "to": "ORY"
+            },
+            {
+                "reason": "leisure",
+                "from": "MAD",
+                "to": "ORY"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "CTA"
+            }
+        ],
+        "2024": [
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "IST"
+            },
+            {
+                "reason": "leisure",
+                "from": "IST",
+                "to": "MEX"
+            },
+            {
+                "reason": "leisure",
+                "from": "MEX",
+                "to": "OAX"
+            },
+            {
+                "reason": "leisure",
+                "from": "OAX",
+                "to": "CUN"
+            },
+            {
+                "reason": "leisure",
+                "from": "CUN",
+                "to": "IST"
+            },
+            {
+                "reason": "leisure",
+                "from": "IST",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "ATL"
+            },
+            {
+                "reason": "leisure",
+                "from": "ATL",
+                "to": "LIM"
+            },
+            {
+                "reason": "leisure",
+                "from": "LPB",
+                "to": "VVI"
+            },
+            {
+                "reason": "leisure",
+                "from": "VVI",
+                "to": "SCL"
+            },
+            {
+                "reason": "leisure",
+                "from": "SCL",
+                "to": "IPC"
+            },
+            {
+                "reason": "leisure",
+                "from": "IPC",
+                "to": "SCL"
+            },
+            {
+                "reason": "leisure",
+                "from": "SCL",
+                "to": "ATL"
+            },
+            {
+                "reason": "leisure",
+                "from": "ATL",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "PTP"
+            },
+            {
+                "reason": "leisure",
+                "from": "PTP",
+                "to": "ORY"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "BIA"
+            },
+            {
+                "reason": "leisure",
+                "from": "BIA",
+                "to": "ORY"
+            },
+            {
+                "reason": "work",
+                "from": "CDG",
+                "to": "MUC"
+            },
+            {
+                "reason": "work",
+                "from": "MUC",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "BIO"
+            }
+        ],
+        "2023": [
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "OPO"
+            },
+            {
+                "reason": "leisure",
+                "from": "OPO",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "FRA"
+            },
+            {
+                "reason": "leisure",
+                "from": "FRA",
+                "to": "GRU"
+            },
+            {
+                "reason": "leisure",
+                "from": "GRU",
+                "to": "SSA"
+            },
+            {
+                "reason": "leisure",
+                "from": "SSA",
+                "to": "FOR"
+            },
+            {
+                "reason": "leisure",
+                "from": "SLZ",
+                "to": "BEL"
+            },
+            {
+                "reason": "leisure",
+                "from": "BEL",
+                "to": "MAO"
+            },
+            {
+                "reason": "leisure",
+                "from": "MAO",
+                "to": "GRU"
+            },
+            {
+                "reason": "leisure",
+                "from": "GRU",
+                "to": "IGU"
+            },
+            {
+                "reason": "leisure",
+                "from": "IGU",
+                "to": "GRU"
+            },
+            {
+                "reason": "leisure",
+                "from": "GRU",
+                "to": "GIG"
+            },
+            {
+                "reason": "leisure",
+                "from": "GIG",
+                "to": "CGH"
+            },
+            {
+                "reason": "leisure",
+                "from": "CGH",
+                "to": "SDU"
+            },
+            {
+                "reason": "leisure",
+                "from": "SDU",
+                "to": "GRU"
+            },
+            {
+                "reason": "leisure",
+                "from": "GRU",
+                "to": "FRA"
+            },
+            {
+                "reason": "leisure",
+                "from": "FRA",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "BER"
+            },
+            {
+                "reason": "leisure",
+                "from": "BER",
+                "to": "BEG"
+            },
+            {
+                "reason": "leisure",
+                "from": "SOF",
+                "to": "VAR"
+            },
+            {
+                "reason": "leisure",
+                "from": "KIV",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "BCN"
+            },
+            {
+                "reason": "leisure",
+                "from": "BCN",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "TFS"
+            },
+            {
+                "reason": "leisure",
+                "from": "LPA",
+                "to": "CDG"
+            }
+        ],
+        "2022": [
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "PTP"
+            },
+            {
+                "reason": "leisure",
+                "from": "PTP",
+                "to": "ORY"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "SID"
+            },
+            {
+                "reason": "leisure",
+                "from": "SID",
+                "to": "LIS"
+            },
+            {
+                "reason": "leisure",
+                "from": "LIS",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "RUN"
+            },
+            {
+                "reason": "leisure",
+                "from": "RUN",
+                "to": "MRU"
+            },
+            {
+                "reason": "leisure",
+                "from": "MRU",
+                "to": "RUN"
+            },
+            {
+                "reason": "leisure",
+                "from": "RUN",
+                "to": "ORY"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "AGP"
+            },
+            {
+                "reason": "leisure",
+                "from": "AGP",
+                "to": "ORY"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "EWR"
+            },
+            {
+                "reason": "leisure",
+                "from": "JFK",
+                "to": "TPA"
+            },
+            {
+                "reason": "leisure",
+                "from": "MIA",
+                "to": "LIS"
+            },
+            {
+                "reason": "leisure",
+                "from": "LIS",
+                "to": "ORY"
+            }
+        ],
+        "2021": [
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "SKG"
+            },
+            {
+                "reason": "leisure",
+                "from": "SKG",
+                "to": "CIA"
+            },
+            {
+                "reason": "leisure",
+                "from": "FLR",
+                "to": "MLA"
+            },
+            {
+                "reason": "leisure",
+                "from": "MLA",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "FDF"
+            },
+            {
+                "reason": "leisure",
+                "from": "FDF",
+                "to": "ORY"
+            }
+        ],
+        "2020": [
+            {
+                "reason": "work",
+                "from": "CDG",
+                "to": "ATH"
+            },
+            {
+                "reason": "work",
+                "from": "ATH",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "FLR"
+            },
+            {
+                "reason": "leisure",
+                "from": "NAP",
+                "to": "CDG"
+            }
+        ],
+        "2019": [
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "OSL"
+            },
+            {
+                "reason": "leisure",
+                "from": "OSL",
+                "to": "TOS"
+            },
+            {
+                "reason": "leisure",
+                "from": "TOS",
+                "to": "OSL"
+            },
+            {
+                "reason": "leisure",
+                "from": "OSL",
+                "to": "SVG"
+            },
+            {
+                "reason": "leisure",
+                "from": "SVG",
+                "to": "OSL"
+            },
+            {
+                "reason": "leisure",
+                "from": "OSL",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "LCA"
+            },
+            {
+                "reason": "leisure",
+                "from": "LCA",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "AMS"
+            },
+            {
+                "reason": "leisure",
+                "from": "AMS",
+                "to": "NRT"
+            },
+            {
+                "reason": "leisure",
+                "from": "NRT",
+                "to": "PUS"
+            },
+            {
+                "reason": "leisure",
+                "from": "ICN",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "PTP"
+            },
+            {
+                "reason": "leisure",
+                "from": "PTP",
+                "to": "ORY"
+            },
+            {
+                "reason": "work",
+                "from": "CDG",
+                "to": "NCL"
+            },
+            {
+                "reason": "work",
+                "from": "NCL",
+                "to": "CDG"
+            },
+            {
+                "reason": "work",
+                "from": "CDG",
+                "to": "ATH"
+            },
+            {
+                "reason": "work",
+                "from": "ATH",
+                "to": "CDG"
+            }
+        ],
+        "2018": [
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "MLA"
+            },
+            {
+                "reason": "leisure",
+                "from": "MLA",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "PRN"
+            },
+            {
+                "reason": "leisure",
+                "from": "ZAG",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "CMN"
+            },
+            {
+                "reason": "leisure",
+                "from": "RAK",
+                "to": "ORY"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "ZAG"
+            },
+            {
+                "reason": "leisure",
+                "from": "ZAG",
+                "to": "CDG"
+            },
+            {
+                "reason": "work",
+                "from": "CDG",
+                "to": "AMS"
+            },
+            {
+                "reason": "work",
+                "from": "AMS",
+                "to": "CDG"
+            }
+        ],
+        "2017": [
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "KEF"
+            },
+            {
+                "reason": "leisure",
+                "from": "RKV",
+                "to": "GOH"
+            },
+            {
+                "reason": "leisure",
+                "from": "GOH",
+                "to": "RKV"
+            },
+            {
+                "reason": "leisure",
+                "from": "KEF",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "IEV"
+            },
+            {
+                "reason": "leisure",
+                "from": "IEV",
+                "to": "MSQ"
+            },
+            {
+                "reason": "leisure",
+                "from": "MSQ",
+                "to": "VNO"
+            },
+            {
+                "reason": "leisure",
+                "from": "TLL",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "YYZ"
+            },
+            {
+                "reason": "leisure",
+                "from": "YUL",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "LJU"
+            },
+            {
+                "reason": "leisure",
+                "from": "ZAG",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "BVA",
+                "to": "CIA"
+            },
+            {
+                "reason": "leisure",
+                "from": "FCO",
+                "to": "ORY"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "LTN"
+            },
+            {
+                "reason": "leisure",
+                "from": "LTN",
+                "to": "CDG"
+            }
+        ],
+        "2016": [
+            {
+                "reason": "work",
+                "from": "CDG",
+                "to": "MAD"
+            },
+            {
+                "reason": "work",
+                "from": "MAD",
+                "to": "CDG"
+            },
+            {
+                "reason": "work",
+                "from": "CDG",
+                "to": "MAD"
+            },
+            {
+                "reason": "work",
+                "from": "MAD",
+                "to": "CDG"
+            },
+            {
+                "reason": "work",
+                "from": "CDG",
+                "to": "MAD"
+            },
+            {
+                "reason": "work",
+                "from": "MAD",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "BCN"
+            },
+            {
+                "reason": "leisure",
+                "from": "BCN",
+                "to": "ZRH"
+            },
+            {
+                "reason": "leisure",
+                "from": "ZRH",
+                "to": "ORY"
+            },
+            {
+                "reason": "work",
+                "from": "CDG",
+                "to": "VBS"
+            },
+            {
+                "reason": "work",
+                "from": "LIN",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "VIE"
+            },
+            {
+                "reason": "leisure",
+                "from": "BUD",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "LHR"
+            },
+            {
+                "reason": "leisure",
+                "from": "LHR",
+                "to": "CDG"
+            },
+            {
+                "reason": "work",
+                "from": "BER",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "HEL"
+            },
+            {
+                "reason": "leisure",
+                "from": "HEL",
+                "to": "ARN"
+            },
+            {
+                "reason": "leisure",
+                "from": "OSL",
+                "to": "CDG"
+            }
+        ],
+        "2015": [
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "JFK"
+            },
+            {
+                "reason": "leisure",
+                "from": "JFK",
+                "to": "EZE"
+            },
+            {
+                "reason": "leisure",
+                "from": "AEP",
+                "to": "MDZ"
+            },
+            {
+                "reason": "leisure",
+                "from": "MDZ",
+                "to": "AEP"
+            },
+            {
+                "reason": "leisure",
+                "from": "AEP",
+                "to": "RGL"
+            },
+            {
+                "reason": "leisure",
+                "from": "FTE",
+                "to": "AEP"
+            },
+            {
+                "reason": "leisure",
+                "from": "AEP",
+                "to": "JFK"
+            },
+            {
+                "reason": "leisure",
+                "from": "EWR",
+                "to": "CDG"
+            },
+            {
+                "reason": "work",
+                "from": "CDG",
+                "to": "MUC"
+            },
+            {
+                "reason": "work",
+                "from": "MUC",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "BIQ"
+            },
+            {
+                "reason": "leisure",
+                "from": "BIQ",
+                "to": "ORY"
+            },
+            {
+                "reason": "work",
+                "from": "CDG",
+                "to": "DUB"
+            },
+            {
+                "reason": "work",
+                "from": "DUB",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "ATH"
+            },
+            {
+                "reason": "leisure",
+                "from": "ATH",
+                "to": "RHO"
+            },
+            {
+                "reason": "leisure",
+                "from": "RHO",
+                "to": "ATH"
+            },
+            {
+                "reason": "leisure",
+                "from": "ATH",
+                "to": "CDG"
+            },
+            {
+                "reason": "work",
+                "from": "CDG",
+                "to": "MAD"
+            },
+            {
+                "reason": "work",
+                "from": "MAD",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "CPH"
+            },
+            {
+                "reason": "leisure",
+                "from": "CPH",
+                "to": "CDG"
+            }
+        ],
+        "2014": [
+            {
+                "reason": "work",
+                "from": "CDG",
+                "to": "MAD"
+            },
+            {
+                "reason": "work",
+                "from": "MAD",
+                "to": "CDG"
+            },
+            {
+                "reason": "leisure",
+                "from": "CDG",
+                "to": "ATH"
+            },
+            {
+                "reason": "leisure",
+                "from": "ATH",
+                "to": "BLA"
+            },
+            {
+                "reason": "leisure",
+                "from": "BLA",
+                "to": "LIS"
+            },
+            {
+                "reason": "leisure",
+                "from": "LIS",
+                "to": "CDG"
+            },
+            {
+                "reason": "work",
+                "from": "CDG",
+                "to": "FRA"
+            },
+            {
+                "reason": "work",
+                "from": "FRA",
+                "to": "KRK"
+            },
+            {
+                "reason": "work",
+                "from": "KRK",
+                "to": "FRA"
+            },
+            {
+                "reason": "work",
+                "from": "FRA",
+                "to": "CDG"
+            },
+            {
+                "reason": "work",
+                "from": "CDG",
+                "to": "VBS"
+            },
+            {
+                "reason": "work",
+                "from": "VBS",
+                "to": "CDG"
+            }
+        ],
+        "2013": [
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "PTP"
+            },
+            {
+                "reason": "leisure",
+                "from": "PTP",
+                "to": "ORY"
+            },
+            {
+                "reason": "work",
+                "from": "ORY",
+                "to": "ZRH"
+            },
+            {
+                "reason": "work",
+                "from": "ZRH",
+                "to": "ORY"
+            }
+        ],
+        "2012": [],
+        "2011": [],
+        "2010": [
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "LTN"
+            },
+            {
+                "reason": "leisure",
+                "from": "LTN",
+                "to": "ORY"
+            }
+        ],
+        "2009": [],
+        "2008": [],
+        "2007": [],
+        "2006": [],
+        "2005": [],
+        "2004": [],
+        "2003": [
+            {
+                "reason": "leisure",
+                "from": "ORY",
+                "to": "PTP"
+            },
+            {
+                "reason": "leisure",
+                "from": "PTP",
+                "to": "ORY"
+            }
+        ],
+        "2002": [],
+        "2001": [],
+        "2000": []
+    }
+}
