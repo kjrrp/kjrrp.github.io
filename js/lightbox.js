@@ -2,6 +2,7 @@
 //   <a href="full.jpg" data-lightbox="group" data-title="Caption">thumbnail</a>
 // Links that share a data-lightbox value form one slideshow, including hidden
 // ones (use the `hidden` attribute for photos with no thumbnail on the page).
+// On bilingual posts, data-title-fr is shown instead when French is selected.
 // Links to .mp4/.webm files play as video (optional data-poster="image.jpg").
 // Without JavaScript, or with Ctrl/Cmd-click, the link simply opens the file.
 (() => {
@@ -127,7 +128,8 @@
     const token = ++loadToken;
     const loaded = () => { if (token === loadToken) stage.classList.remove('is-loading'); };
 
-    caption.replaceChildren(captionNodes(link.dataset.title || ''));
+    const french = document.documentElement.getAttribute('data-lang') === 'fr';
+    caption.replaceChildren(captionNodes((french && link.dataset.titleFr) || link.dataset.title || ''));
     counter.textContent = items.length > 1 ? `${index + 1} / ${items.length}` : '';
     prevButton.hidden = nextButton.hidden = items.length < 2;
 
