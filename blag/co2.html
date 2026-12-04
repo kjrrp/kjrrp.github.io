@@ -133,6 +133,9 @@
     .tag.work { color: var(--accent); }
 
     .airport-list { columns: 4 7rem; column-gap: 1.5rem; margin: 0.5rem 0 0; padding: 0; list-style: none; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+    #airports { position: relative; }
+    .airport-name { cursor: help; }
+    .airport-name:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
     .airport-list li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); padding: 0.15rem 0; break-inside: avoid; }
     .airport-list span { color: var(--muted); }
     details.more summary { cursor: pointer; font-size: 0.9rem; color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; margin-top: 0.75rem; width: fit-content; }
@@ -252,6 +255,7 @@
         const get = url => fetch(url).then(r => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });
         const [travel, coords, known] = await Promise.all(
             ['/data/travel.json', '/data/airports.json', '/data/co2_known.json'].map(get));
+        const names = await get('/data/airport_names.json').catch(() => ({}));  // optional: IATA -> full name
         const trips = [], visits = {}, byYear = {};
         for (const [year, list] of Object.entries(travel.trips)) {
             const y = (byYear[+year] = { year: +year, total: 0, leisure: 0, work: 0 });
@@ -273,7 +277,7 @@
         trips.sort((p, q) => q.year - p.year);  // newest year first, file order within a year
         const airports = Object.entries(visits)
             .sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0]))
-            .map(([code, n]) => ({ code, visits: n, coords: coords[code] || null }));
+            .map(([code, n]) => ({ code, visits: n, coords: coords[code] || null, name: names[code] || '' }));
         const bonusVisits = Object.values(BONUS_VISITS).reduce((s, n) => s + n, 0);
         return { years, trips, airports, bonusVisits, references: REFERENCES };
     }
@@ -514,13 +518,39 @@
             const c = el('circle', { class: 'airport', cx, cy, r: 1.6 + 4.5 * Math.sqrt(a.visits / maxV) }, svg);
             c.addEventListener('pointerenter', () => {
                 const r = svg.getBoundingClientRect();
-                tip.show(`<b>${a.code}</b> · ${a.visits} visit${a.visits === 1 ? '' : 's'}`, cx / W * r.width, cy / H * r.height);
+                tip.show(airportHtml(a), cx / W * r.width, cy / H * r.height);
             });
             c.addEventListener('pointerleave', () => tip.hide());
         });
         container.append(svg);
         document.getElementById('routes-count').textContent = `${new Set([...seen.values()].map(t => [t.from, t.to].sort().join('-'))).size} distinct routes`;
     }
+
+    // Airport full name on hover (mouse), focus (keyboard) or tap (touch)
+    const airportHtml = a => `<b>${a.code}</b>${a.name ? ' · ' + a.name : ''}<br>${a.visits} visit${a.visits === 1 ? '' : 's'}`;
+    const airportSection = document.getElementById('airports');
+    const airportTip = tooltip(airportSection);
+    let airportTipOwner = null;
+    function showAirport(anchor, a) {
+        const r = anchor.getBoundingClientRect(), c = airportSection.getBoundingClientRect();
+        airportTip.show(airportHtml(a), r.left + r.width / 2 - c.left, r.top - c.top);
+        airportTipOwner = anchor;
+    }
+    function hideAirport() { airportTip.hide(); airportTipOwner = null; }
+    function bindAirport(target, anchor, a) {
+        target.classList.add('airport-name');
+        target.setAttribute('tabindex', 0);
+        target.setAttribute('aria-label', `${a.code}${a.name ? ', ' + a.name : ''}, ${a.visits} visits`);
+        target.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showAirport(anchor, a); });
+        target.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideAirport(); });
+        target.addEventListener('focus', () => { if (target.matches(':focus-visible')) showAirport(anchor, a); });  // keyboard only, taps go through click
+        target.addEventListener('blur', hideAirport);
+        target.addEventListener('click', e => {
+            e.stopPropagation();
+            if (airportTipOwner === anchor && e.pointerType !== 'mouse') hideAirport(); else showAirport(anchor, a);
+        });
+    }
+    document.addEventListener('click', () => { if (airportTipOwner) hideAirport(); });
 
     // Airports: top 20 as horizontal bars, then the whole list
     function drawAirports(container) {
@@ -530,9 +560,10 @@
         const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Most visited airports' });
         top.forEach((a, i) => {
             const yy = i * rowH;
-            text(svg, 0, yy + 15, a.code, { 'font-size': 12, class: 'label', 'font-weight': 700 });
+            const label = text(svg, 0, yy + 15, a.code, { 'font-size': 12, class: 'label', 'font-weight': 700 });
             el('rect', { class: 's1', x: labelW, y: yy + 5, width: a.visits / max * bw, height: 12, rx: 2 }, svg);
             text(svg, labelW + a.visits / max * bw + 6, yy + 15, a.visits, { 'font-size': 11.5 });
+            bindAirport(el('rect', { class: 'hit', x: 0, y: yy, width: W, height: rowH }, svg), label, a);
         });
         container.append(svg);
     }
@@ -542,7 +573,9 @@
         document.getElementById('airports-count').textContent = `${DATA.airports.length} airports · ${fmt(visits)} visits`;
         document.getElementById('airports-note').textContent =
             `Each flight counts one visit at each end. Includes ${DATA.bonusVisits} visits to ORY and PTP from 1987 to 2000, before the flight log starts.`;
-        document.getElementById('airport-list').innerHTML = DATA.airports.map(a => `<li>${a.code}<span>${a.visits}</span></li>`).join('');
+        const list = document.getElementById('airport-list');
+        list.innerHTML = DATA.airports.map(a => `<li>${a.code}<span>${a.visits}</span></li>`).join('');
+        [...list.children].forEach((li, i) => bindAirport(li, li, DATA.airports[i]));
         document.getElementById('yearly-range').textContent = `${first} – ${last}`;
         const above = years.filter(y => y.total > ref.french).length;
         document.getElementById('yearly-note').textContent =
